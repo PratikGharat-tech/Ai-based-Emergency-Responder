@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accident Detection System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark-bg: #0d1117; /* GitHub Dark Background */
+            --card-bg: #161b22; /* GitHub Dark Card Background */
+            --primary-accent: #2f81f7; /* GitHub Blue */
+            --secondary-accent: #58a6ff; /* Lighter Blue for hover/secondary actions */
+            --text-color: #c9d1d9; /* GitHub Dark Text */
+            --light-text: #8b949e; /* GitHub Dark Secondary Text */
+            --border-color: #30363d; /* GitHub Dark Border */
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+        h1 {
+            font-size: 3rem;
+            font-weight: 600;
+            color: var(--primary-accent);
+            text-shadow: 0 0 15px rgba(47, 129, 247, 0.3), 0 0 25px rgba(47, 129, 247, 0.2);
+            margin-bottom: 40px;
+            letter-spacing: 1px;
+        }
+        .container {
+            /* Glassmorphism effect */
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px); /* For Safari */
+            padding: 20px 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 90%; /* Utilize more screen width */
+            min-width: 300px; /* Ensure it doesn't get too small */
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .option-form {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 15px;
+        }
+        .option-form:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .form-icon {
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+            color: var(--primary-accent);
+        }
+        label {
+            font-weight: 400;
+            font-size: 1.1rem;
+            color: var(--light-text);
+            flex-grow: 1;
+        }
+        input[type="text"], input[type="file"] {
+            width: calc(100% - 22px);
+            flex-grow: 1;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            font-family: 'Poppins', sans-serif;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        input[type="file"] {
+            color: var(--light-text);
+        }
+        input[type="text"]:focus, input[type="file"]:focus {
+            outline: none;
+            border-color: var(--primary-accent);
+            box-shadow: 0 0 8px rgba(47, 129, 247, 0.5);
+        }
+        button {
+            background-color: var(--primary-accent);
+            color: #ffffff;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+        button:hover {
+            background-color: var(--secondary-accent);
+            filter: brightness(1.1);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(47, 129, 247, 0.4);
+        }
+        .stop-button {
+            background-color: #21262d;
+            border: 1px solid var(--border-color);
+        }
+        #video-container {
+            margin-top: 30px;
+            width: 90%; /* Utilize more screen width */
+            min-width: 300px; /* Ensure it doesn't get too small */
+            max-width: 1200px; /* Set a maximum width for very large screens */
+            /* Glassmorphism effect */
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px); /* For Safari */
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            border: 1px solid var(--border-color);
+        }
+        #video-stream {
+            width: 100%;
+            border-radius: 8px;
+            background-color: #000;
+            min-height: 450px; /* Placeholder height */
+            border: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+    <h1>Accident Detection System</h1>
+
+    <div class="container">
+        <p style="text-align: center; margin-bottom: 20px; color: var(--light-text);">Choose a video source below to start processing.</p>
+        
+        <form action="/start_stream" method="post" class="option-form" enctype="multipart/form-data">
+            <svg class="form-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" /></svg>
+            <label>Use Live Webcam</label>
+            <input type="hidden" name="source_type" value="webcam">
+            <button type="submit">Start Webcam Feed</button>
+        </form>
+
+        <form action="/start_stream" method="post" class="option-form" enctype="multipart/form-data">
+            <svg class="form-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m15.75 10.5 4.72-4.72a.75.75 0 0 1 1.28.53v11.38a.75.75 0 0 1-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 0 0 2.25-2.25v-9a2.25 2.25 0 0 0-2.25-2.25h-9A2.25 2.25 0 0 0 2.25 7.5v9a2.25 2.25 0 0 0 2.25 2.25Z" /></svg>
+            <label for="cctv_url">Add CCTV Stream URL</label>
+            <input type="hidden" name="source_type" value="cctv">
+            <input type="text" id="cctv_url" name="cctv_url" placeholder="e.g., rtsp://... or http://...">
+            <button type="submit">Start CCTV Feed</button>
+        </form>
+
+        <form action="/start_stream" method="post" class="option-form" enctype="multipart/form-data" id="upload-form">
+            <svg class="form-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" /></svg>
+            <label for="video_file">Upload a Video File</label>
+            <input type="hidden" name="source_type" value="upload">
+            <input type="file" id="video_file" name="video_file" accept="video/*">
+            <button type="submit">Upload and Process</button>
+        </form>
+    </div>
+
+    <div id="video-container" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h3 style="margin: 0; font-weight: 600; font-size: 1.2rem;">Live Feed</h3>
+            <button onclick="stopFeed()" class="stop-button">Stop Feed</button>
+        </div>
+        <!-- The video stream will be displayed here -->
+        <img id="video-stream" src="" alt="Video Stream">
+    </div>
+
+    <script>
+        const videoContainer = document.getElementById('video-container');
+        const videoStream = document.getElementById('video-stream');
+
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', function(event) {
+                event.preventDefault(); // Prevent the default form submission
+
+                const formData = new FormData(this);
+                const source_type = formData.get('source_type');
+                let source = '';
+
+                if (source_type === 'webcam') {
+                    source = '0';
+                } else if (source_type === 'cctv') {
+                    source = formData.get('cctv_url');
+                } else if (source_type === 'upload') {
+                    // For uploads, we still need the backend to handle the file.
+                    // We'll submit the form normally and let the backend redirect.
+                    this.submit();
+                    return;
+                }
+
+                if (source) {
+                    videoStream.src = `/video_feed?source=${encodeURIComponent(source)}`;
+                    videoContainer.style.display = 'block';
+                }
+            });
+        });
+
+        function stopFeed() {
+            // Setting the src to a blank image or '#' stops the browser from loading the stream.
+            videoStream.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+            videoContainer.style.display = 'none';
+            console.log('Video feed stopped by user.');
+        }
+
+        // Optional: Also stop the feed if the user navigates away from the page
+        window.addEventListener('beforeunload', function() {
+            stopFeed();
+        });
+    </script>
+</body>
+</html>
